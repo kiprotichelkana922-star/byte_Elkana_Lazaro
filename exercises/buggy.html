@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Debug Clinic</title>
+  <style>
+    .card-title {
+      font-weight: bold;
+      color: green;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 12px;
+      max-width: 500px;
+    }
+
+    label {
+      grid-column: 1 / 2;
+      text-align: right;
+    }
+
+    input,
+    button {
+      grid-column: 2 / 3;
+    }
+
+    button:hover {
+      background-color: deepskyblue;
+    }
+
+    #contact {
+      border: 1px solid #ccc;
+      padding: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Debug Clinic</h1>
+
+  <h2>My reading list</h2>
+  <ol class="books">
+    <li>CSS in Depth</li>
+    <li>CSS: The Definitive Guide</li>
+    <li>CSS Secrets</li>
+  </ol>
+
+  <h2>Featured</h2>
+  <div class="card">
+    <h3 class="card-title">Learning Grid Layout</h3>
+    <p>Two-dimensional layouts made simple.</p>
+  </div>
+
+  <h2>Contact us</h2>
+  <form id="contact">
+    <label for="fullname">Name</label>
+    <input id="fullname" type="text">
+
+    <label for="email">Email</label>
+    <input id="email" type="email">
+
+    <button type="submit">Send</button>
+  </form>
+</body>
+</html>

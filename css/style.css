@@ -1,0 +1,435 @@
+/* =====================================================================
+   The Byte Café – Team stylesheet
+   Team members (Driver / Navigator):
+     1. ELKANA KIPROTICH______   2. __LAZARO KIPLIMO______
+   Write your CSS in the sections below. Keep the comments!
+   Add a short comment above every rule explaining WHY you wrote it.
+   ===================================================================== */
+
+/* ---------- PART 4: Custom properties (colours, radius) ---------- */
+:root {
+  --brown: #6b3e26;
+  --cream: rgb(253 246 236);
+  --gold: hsl(42 86% 63%);
+  --brown-dark: #3e2214;
+  --text: #241914;
+  --radius: 10px;
+}
+
+/* ---------- PART 5: Box model reset ---------- */
+
+/* 2. Booking form: two-column grid (1fr 2fr), centered, max-width 600px, white, shadow */
+.booking-form {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  background-color: #ffffff;
+  border-radius: var(--radius, 8px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* 3. Labels in column 1 (right-aligned); inputs, textarea, and button in column 2 */
+.booking-form label {
+  grid-column: 1 / 2;
+  text-align: right;
+  align-self: center;
+}
+
+.booking-form input,
+.booking-form textarea,
+.booking-form button {
+  grid-column: 2 / 3;
+}
+
+/* 4. Style inputs/textarea, gold focus outline, and email attribute selector */
+.booking-form input,
+.booking-form textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: var(--radius, 6px);
+  font: inherit;
+}
+
+.booking-form input:focus,
+.booking-form textarea:focus {
+  outline: 2px solid var(--gold, #d4af37);
+  outline-offset: 2px;
+}
+
+.booking-form input[type="email"] {
+  background-color: #fdf8e8;
+}
+/* ---------- PART 4: Typography & colour (body, headings, links) ---------- */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--cream);
+}
+
+/* ---------- PART 7 & 9: Header (flexbox + sticky) ---------- */
+h1,
+h2,
+h3 {
+  font-family: Georgia, "Times New Roman", Times, serif;
+  color: var(--brown);
+}
+
+h2 {
+  font-size: 2rem;
+  text-align: center;
+}
+/*  Decorative gold line under every h2 */
+h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  margin: 0.5rem auto 0;
+  background-color: var(--gold);
+  border-radius: var(--radius);
+}
+
+/* ---------- PART 6 & 7: Navigation list ---------- */
+
+a:link {
+  color: var(--brown);
+}
+
+a:visited {
+  color: var(--brown-dark);
+}
+
+a:hover {
+  color: var(--text);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+a:active {
+  color: var(--brown-dark);
+}
+/* ---------- Hero & buttons ---------- */
+
+/* 1. Site header: flex container, logo left, nav right, vertically centered */
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background-color: #4a2c18; /* brown */
+}
+
+/* 2. Logo container & white header links */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.site-header a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* 3. Nav list: flex row, gap, pill-shaped links, gold hover */
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-list a {
+  display: inline-block;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+}
+
+.nav-list a:hover {
+  background-color: #d4af37; /* gold */
+  color: #1a1a1a;
+}
+
+/* 4. Hero section & buttons (.btn / .btn-primary) */
+.hero {
+  text-align: center;
+  padding: 4rem 1.5rem;
+  background: linear-gradient(135deg, #4a2c18, #8c583a);
+  color: #ffffff;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.65rem 1.25rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.btn-primary {
+  background-color: #d4af37;
+  color: #1a1a1a;
+}
+
+/* 5. Card internals: flex column & push .price to the bottom */
+.card {
+  display: flex;
+  flex-direction: column;
+}
+
+.card .price {
+  margin-top: auto;
+}
+/* ---------- Main sections ---------- */
+/* 2. Center main > section and add padding */
+main > section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+/* ---------- PART 8: Cards (grid) ---------- */
+
+/* 1. Sticky header at top: 0 above page content */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* 3. Containing block on .card for the positioned badge */
+.card {
+  position: relative;
+}
+
+/* 2. Red "NEW" badge in the top-right corner of the card */
+.badge {
+  position: absolute;
+  top: -0.5rem;
+  right: -0.5rem;
+  transform: rotate(8deg);
+  background-color: #c62828;
+  color: #ffffff;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+}
+/* ---------- PART 5 & 9: Card box model + badge ---------- 
+/* 1. Universal box-sizing reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 3. Style .card */
+.card {
+  background-color: #ffffff;
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: var(--radius);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+/* ---------- PART 6: Menu table ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+caption {
+  caption-side: bottom;
+  font-style: italic;
+}
+
+th,
+td {
+  padding: 10px 14px;
+  text-align: left;
+}
+
+thead tr {
+  background-color: #4a2c18; /* dark brown */
+  color: #ffffff;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f5f5f5; /* zebra stripe */
+}
+
+tbody tr:hover {
+  background-color: #eae0d5; /* hover highlight */
+}
+
+td:first-child {
+  font-weight: bold;
+}
+
+td:last-child {
+  text-align: right;
+}
+
+/* ---------- PART 6: Lists ---------- */
+/* 1. nav-list */
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* 2. event-list */
+.event-list {
+  list-style-type: upper-roman;
+}
+
+.event-list::marker {
+  color: brown;
+  font-weight: bold;
+}
+.feature-list {
+  list-style-type: square;
+  list-style-position: inside;
+}
+
+.feature-list li + li {
+  border-top: 1px dashed #ccc;
+}
+/* ---------- PART 8: Booking form (grid) ---------- */
+
+@media (max-width: 640px) {
+  /* Make header static and stack items in a column */
+  .site-header {
+    position: static;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Center and wrap nav links */
+  .nav-list {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  /* Reduce hero padding */
+  .hero {
+    padding: 2.5rem 1rem;
+  }
+
+  /* Single-column booking form with left-aligned labels */
+  .booking-form {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-form label {
+    grid-column: 1;
+    text-align: left;
+  }
+
+  .booking-form input,
+  .booking-form textarea,
+  .booking-form button {
+    grid-column: 1;
+  }
+
+  /* Hide the table's Description column (2nd column) */
+  th:nth-child(2),
+  td:nth-child(2) {
+    display: none;
+  }
+}
+
+/* ---------- Footer ---------- */
+
+
+/* ---------- PART 10: Responsive design ---------- */
+/* Responsive images */
+img {
+  max-width: 100%;
+  display: block;
+}
+body.dark {
+  --brown-dark: #f3e5ab;
+  --gold: #e0b84c;
+  --bg-page: #181412;
+  --surface: #241e1b;
+  --text-main: #f5f2ed;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --bg-page: #181412;
+    --surface: #241e1b;
+    --text-main: #f5f2ed;
+  }
+}
+.btn,
+.btn-primary,
+.nav-list a {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+@media print {
+  .site-header,
+  .hero,
+  .booking-form,
+  form {
+    display: none;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  table,
+  th,
+  td {
+    color: #000000;
+    background: #ffffff;
+    border-color: #000000;
+  }
+}
+.hero {
+  background-image:
+    linear-gradient(rgba(20, 12, 8, 0.6), rgba(20, 12, 8, 0.6)),
+    url("images/hero-cafe.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.events-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-areas: "events hours";
+  gap: 1.5rem;
+}
+
+.events-section {
+  grid-area: events;
+}
+
+.opening-hours {
+  grid-area: hours;
+}
+
+@media (max-width: 640px) {
+  .events-layout {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "events"
+      "hours";
+  }
+}
